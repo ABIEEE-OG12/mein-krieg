@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEIN KRIEG</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="game.css"><script type="module" src="src/main.js"></script></head>
+<body><main class="screen" data-input-device="gamepad">
+<div class="backdrop" aria-hidden="true"><canvas id="tracking" width="900" height="600"></canvas><canvas id="apparition"></canvas><div class="refresh"></div><canvas id="snow" width="450" height="300"></canvas><div class="scanlines"></div></div>
+<section id="title-view">
+  <h1 id="wordmark"><span class="slanted-title">MEiGN KRi<span class="spaced-ending">EG</span></span></h1>
+  <nav class="title-menu" aria-label="Title screen">
+    <button type="button" data-action="start" aria-haspopup="dialog"><span>Start game</span></button>
+    <button type="button" data-action="fragments" aria-haspopup="dialog"><span>Fragments</span></button>
+    <button type="button" data-action="system" aria-haspopup="dialog"><span>System</span></button>
+    <button type="button" data-action="exit" aria-haspopup="dialog"><span>Exit</span></button>
+    <button type="button" data-action="test"><span>Test Stage</span></button>
+    <p class="menu-keys gamepad-keys">
+      <span aria-label="D-pad to select">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/><path d="m10.5 7 1.5-1.5L13.5 7m-3 10 1.5 1.5 1.5-1.5"/></svg>
+        Select
+      </span>
+      <span aria-label="A button to confirm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 16 3.5-8 3.5 8m-6-2.5h5"/></svg>
+        Confirm
+      </span>
+    </p>
+    <p class="menu-keys keyboard-keys">
+      <span aria-label="Up and Down arrow keys to select">
+        <svg class="wide-glyph" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="5" width="13" height="14" rx="1"/><rect x="18" y="5" width="13" height="14" rx="1"/><path d="M7.5 15V9m-2.5 2.5L7.5 9l2.5 2.5M24.5 9v6M22 12.5l2.5 2.5 2.5-2.5"/></svg>
+        Select
+      </span>
+      <span aria-label="Enter key to confirm">
+        <svg class="wide-glyph" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="5" width="30" height="14" rx="1"/><path d="M23 9v5H9m3-3-3 3 3 3"/></svg>
+        Confirm
+      </span>
+    </p>
+  </nav>
+</section>
+<section id="subview" role="dialog" aria-modal="true" aria-labelledby="view-title" hidden><h2 id="view-title"></h2><p id="view-description"></p><div id="view-actions"></div><small id="back-hint">↑ ↓ MOVE　 ENTER SELECT　 ESC BACK</small></section>
+<section id="game" aria-label="Gameplay" hidden>
+  <header class="game-header"><span>MEIN KRIEG</span><span id="game-heading"></span></header>
+  <div id="game-viewport" tabindex="-1">
+    <canvas id="game-canvas" width="640" height="360" hidden></canvas>
+    <div id="game-narrative" hidden>
+      <canvas id="game-image" width="224" height="100" aria-hidden="true" hidden></canvas>
+      <img id="game-image-file" alt="" hidden>
+      <p id="game-text"></p>
+      <div id="game-choices"></div>
+    </div>
+  </div>
+  <footer class="game-footer" id="game-controls"></footer>
+  <div id="awakening" hidden>
+    <div class="awakening-eye" aria-hidden="true">
+      <canvas class="awakening-art"></canvas>
+    </div>
+    <p class="awakening-opening"></p>
+    <div class="awakening-dialogue">
+      <div class="awakening-bubble" hidden><img alt=""><p></p></div>
+      <div class="awakening-answers" role="group" aria-label="Answer" hidden>
+        <button class="awakening-yes" type="button">
+          <kbd class="game-pad">A</kbd><kbd class="game-keyboard">Enter</kbd> YES
+        </button>
+        <button class="awakening-no" type="button">
+          <kbd class="game-pad">B</kbd><kbd class="game-keyboard">N</kbd> NO
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="internal-response" hidden></div>
+  <div id="game-effects" aria-hidden="true">
+    <canvas id="awakening-snow" width="750" height="500"></canvas>
+    <div class="awakening-scanlines"></div>
+  </div>
+</section>
+</main></body></html>
+
+
+
+
